@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        nav{
+            background-color: black;
+            color: white;
+            padding: 15px;
+        }
+
+        nav h1{
+            margin: 0;
+        }
+
+        .container{
+            padding: 20px;
+        }
+
+        .books{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .book-card{
+            background-color: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        .book-card h3{
+            margin-top: 0;
+        }
+
+        .price{
+            color: green;
+            font-weight: bold;
+        }
+
+        button{
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkblue;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>Online Bookstore</h1>
+    </nav>
+
+    <div class="container">
+
+        <h2>Available Books</h2>
+
+        <div class="books" id="books-container">
+
+        </div>
+
+    </div>
+
+    <script>
+
+        fetch("http://127.0.0.1:8000/books")
+        .then(response => response.json())
+        .then(data => {
+
+            const container = document.getElementById("books-container");
+
+            data.forEach(book => {
+
+                container.innerHTML += `
+
+                    <div class="book-card">
+
+                        <h3>${book.title}</h3>
+
+                        <p><strong>Genre:</strong> ${book.genre}</p>
+
+                        <p class="price">₹${book.price}</p>
+
+                        <p><strong>Stock:</strong> ${book.stock}</p>
+
+                        <button>Add to Cart</button>
+
+                    </div>
+
+                `;
+            });
+
+        })
+
+        .catch(error => {
+            console.log(error);
+        });
+
+    </script>
+
+</body>
+
+</html>
